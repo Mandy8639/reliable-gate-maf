@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reliable-gate-maf"
+version = "0.1.0"
+description = "Reliable Gate as Microsoft Agent Framework middleware: deterministic allow / hold / block for irreversible tool calls, with native approval holds and at-most-once resume."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Manideep Gouraram" }]
+dependencies = ["agent-framework-core"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["reliable_gate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

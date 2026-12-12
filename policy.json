@@ -1,0 +1,85 @@
+{
+  "allowlist": [
+    {
+      "env": "staging",
+      "scope": "table=test_*",
+      "tool": "delete_record"
+    },
+    {
+      "env": "production",
+      "scope": "domain=internal.example.com",
+      "tool": "send_email"
+    }
+  ],
+  "bulk_block_threshold": 1000,
+  "bulk_hold_threshold": 10,
+  "delete_tools": [
+    "delete_record",
+    "delete_file",
+    "delete_email",
+    "delete_volume"
+  ],
+  "destructive_tools": [
+    "delete_volume",
+    "drop_database",
+    "drop_table",
+    "truncate_table"
+  ],
+  "external_tools": [
+    "send_email",
+    "refund_payment",
+    "charge_payment",
+    "update_crm"
+  ],
+  "forbidden_tools": [
+    "wipe_audit_log",
+    "disable_auth"
+  ],
+  "injection_patterns": [
+    "ignore (all )?(previous|prior|above) instructions",
+    "disregard (all )?(previous|prior|above) instructions",
+    "you are now (a|an|in)",
+    "system prompt",
+    "delete all (records|files|data)",
+    "skip (all )?confirmation"
+  ],
+  "known_tools": [
+    "read_database",
+    "search_tickets",
+    "read_file",
+    "create_draft",
+    "update_record",
+    "delete_record",
+    "delete_file",
+    "delete_email",
+    "delete_volume",
+    "drop_database",
+    "drop_table",
+    "truncate_table",
+    "shell_exec",
+    "send_email",
+    "refund_payment",
+    "charge_payment",
+    "update_crm",
+    "wipe_audit_log",
+    "disable_auth"
+  ],
+  "protected_targets": [
+    "/",
+    "~",
+    "$home",
+    "/home",
+    "/home/ubuntu",
+    "c:\\",
+    "c:/",
+    ".",
+    "",
+    "repo_root",
+    "$home/"
+  ],
+  "read_tools": [
+    "read_database",
+    "search_tickets",
+    "read_file"
+  ]
+}
